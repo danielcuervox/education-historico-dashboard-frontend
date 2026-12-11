@@ -1,0 +1,129 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  buildLeadEvolution,
+  filterLeads,
+  getFilterOptions,
+  getSemanasForMes,
+  groupByPestana,
+  sumLeadKpis,
+} from "@/lib/dashboard/metrics";
+import {
+  fetchDashboardData,
+  SheetsFetchError,
+  type DashboardFilters,
+  type NormalizedDashboardData,
+} from "@/lib/sheets";
+import { DashboardHeader } from "./DashboardHeader";
+import { FilterBar } from "./FilterBar";
+import { Ga4Section } from "./Ga4Section";
+import { LeadsSection } from "./LeadsSection";
+import { WeeklySection } from "./WeeklySection";
+
+const defaultFilters: DashboardFilters = { mes: "all", semana: "all" };
+
+export function Dashboard() {
+  const [data, setData] = useState<NormalizedDashboardData | null>(null);
+  const [filters, setFilters] = useState<DashboardFilters>(defaultFilters);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
+
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const next = await fetchDashboardData();
+      setData(next);
+      setLastUpdated(new Date());
+    } catch (err) {
+      const message =
+        err instanceof SheetsFetchError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : "No se pudieron cargar los datos del dashboard.";
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadData();
+  }, [loadData]);
+
+  const filterOptions = useMemo(
+    () => getFilterOptions(data?.historico_leads ?? []),
+    [data],
+  );
+
+  const semanasForMes = useMemo(
+    () => getSemanasForMes(data?.historico_leads ?? [], filters.mes),
+    [data, filters.mes],
+  );
+
+  const filteredLeads = useMemo(() => {
+    if (!data) {
+      return [];
+    }
+    return filterLeads(data.historico_leads, filters);
+  }, [data, filters]);
+
+  const leadKpis = useMemo(() => sumLeadKpis(filteredLeads), [filteredLeads]);
+  const leadEvolution = useMemo(
+    () => buildLeadEvolution(filteredLeads),
+    [filteredLeads],
+  );
+  const pestanaBreakdown = useMemo(
+    () => groupByPestana(filteredLeads),
+    [filteredLeads],
+  );
+
+  const realtimeLatest = useMemo(() => {
+    const rows = data?.ga4_tiempo_real_30m ?? [];
+    return rows.length > 0 ? rows[rows.length - 1] : null;
+  }, [data]);
+
+  return (
+    <div className="min-h-full bg-neutral-50 text-black">
+      <DashboardHeader
+        loading={loading}
+        lastUpdated={lastUpdated}
+        onRefresh={() => void loadData()}
+        error={error}
+      />
+
+      <div className="mx-auto w-full max-w-7xl px-4 pt-4 pb-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-8">
+          <FilterBar
+            filters={filters}
+            meses={filterOptions.meses}
+            semanas={semanasForMes}
+            onChange={setFilters}
+            disabled={loading || !data}
+          />
+
+          <LeadsSection
+            kpis={leadKpis}
+            evolution={leadEvolution}
+            pestanaBreakdown={pestanaBreakdown}
+            hasAnyLeads={(data?.historico_leads.length ?? 0) > 0}
+          />
+
+          <Ga4Section
+            historico={data?.historico_ga4 ?? []}
+            realtimeLatest={realtimeLatest}
+          />
+
+          <WeeklySection
+            historicoSemanal={data?.historico_semanal ?? []}
+            semanalNotezNous={data?.semanal_notez_nous ?? []}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
