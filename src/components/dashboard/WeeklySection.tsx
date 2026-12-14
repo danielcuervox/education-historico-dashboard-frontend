@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { SquareArrowOutUpRight } from "lucide-react";
 import {
   getNotezNumericValue,
   getTotalSolicitudesChangeStatus,
@@ -22,6 +24,35 @@ function buildValues(
   return values;
 }
 
+const NOTEZ_NOUS_APP_URL = "https://app.noteznous.fr/";
+
+function NotezNousSectionHeading() {
+  return (
+    <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-black">
+      <span className="relative block h-7 w-7 shrink-0 overflow-hidden rounded-sm">
+        <Image
+          src="/notez-nous-icon.jpg"
+          alt=""
+          fill
+          sizes="28px"
+          className="object-cover object-top"
+          aria-hidden
+        />
+      </span>
+      <span>Notez-Nous</span>
+      <a
+        href={NOTEZ_NOUS_APP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 rounded-md p-1 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800"
+        aria-label="Abrir la aplicación Notez-Nous"
+      >
+        <SquareArrowOutUpRight className="h-5 w-5" aria-hidden />
+      </a>
+    </h2>
+  );
+}
+
 export function WeeklySection({
   semanalNotezNous,
 }: {
@@ -37,7 +68,7 @@ export function WeeklySection({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-black">Notez-Nous</h2>
+        <NotezNousSectionHeading />
         {hasData && latest?.fecha_registro ? (
           <p className="mt-1 text-xs text-neutral-500">
             Último registro:{" "}
@@ -54,6 +85,7 @@ export function WeeklySection({
             values={buildValues(latest, NOTEZ_INFORME_SEMANAL_KEYS)}
           />
           <NotezNousMetricGroup
+            title="Informe diario"
             fields={NOTEZ_SOLICITUDES_KEYS}
             values={buildValues(latest, NOTEZ_SOLICITUDES_KEYS)}
             dayChangeField="total_solicitudes_enviadas"

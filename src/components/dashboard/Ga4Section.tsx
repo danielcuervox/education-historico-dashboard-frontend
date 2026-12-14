@@ -1,12 +1,50 @@
-import { Activity, Eye, FileText, MousePointerClick } from "lucide-react";
+import Image from "next/image";
+import {
+  Activity,
+  Eye,
+  FileText,
+  MousePointerClick,
+  SquareArrowOutUpRight,
+} from "lucide-react";
 import { Ga4TimeSeriesChart } from "@/components/charts/Ga4TimeSeriesChart";
 import type { Ga4RealtimeRow, HistoricoGa4Row } from "@/lib/sheets/types";
 import { EmptyState } from "./EmptyState";
+import { HelpTooltip } from "./HelpTooltip";
 import { KpiCard } from "./KpiCard";
 
 interface Ga4SectionProps {
   historico: HistoricoGa4Row[];
   realtimeLatest: Ga4RealtimeRow | null;
+}
+
+const GA4_REPORTS_URL =
+  "https://analytics.google.com/analytics/web/#/a415920944p563820995/reports/intelligenthome";
+
+function Ga4SectionHeading() {
+  return (
+    <h2 className="flex flex-wrap items-center gap-2 text-lg font-semibold text-black">
+      <span className="relative block h-7 w-7 shrink-0 overflow-hidden rounded-sm">
+        <Image
+          src="/ga4-icon.png"
+          alt=""
+          fill
+          sizes="28px"
+          className="object-cover object-top"
+          aria-hidden
+        />
+      </span>
+      <span>Google Analytics 4 (GA4)</span>
+      <a
+        href={GA4_REPORTS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex shrink-0 rounded-md p-1 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800"
+        aria-label="Abrir informes de Google Analytics"
+      >
+        <SquareArrowOutUpRight className="h-5 w-5" aria-hidden />
+      </a>
+    </h2>
+  );
 }
 
 export function Ga4Section({ historico, realtimeLatest }: Ga4SectionProps) {
@@ -15,14 +53,19 @@ export function Ga4Section({ historico, realtimeLatest }: Ga4SectionProps) {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-black">Analítica GA4</h2>
+        <Ga4SectionHeading />
         <p className="mt-1 text-sm text-neutral-500">
           Serie temporal diaria y última captura en tiempo real (30 minutos).
         </p>
       </div>
 
-      <div className="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
-        <h3 className="text-sm font-semibold text-black">
+      <div className="group/card relative rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
+        <HelpTooltip
+          text="Gráficas que muestran el resumen de los datos de Google Analytics."
+          subjectLabel="Usuarios y engagement (diario)"
+          className="absolute right-3 top-3 z-10"
+        />
+        <h3 className="pr-9 text-sm font-semibold text-black">
           Usuarios y engagement (diario)
         </h3>
         {hasHistorico ? (
@@ -57,21 +100,25 @@ export function Ga4Section({ historico, realtimeLatest }: Ga4SectionProps) {
               title="Usuarios activos"
               value={realtimeLatest.totalActiveUsers}
               icon={Activity}
+              tooltip="Usuarios dentro de la página web."
             />
             <KpiCard
               title="Vistas de página"
               value={realtimeLatest.totalScreenPageViews}
               icon={Eye}
+              tooltip="Total de cargas o visualizaciones de páginas/pantallas por cada usuario."
             />
             <KpiCard
               title="Eventos clave"
               value={realtimeLatest.totalKeyEvents}
               icon={MousePointerClick}
+              tooltip="Usuarios que hacen click en pedir cita (no necesariamente que pidan cita)."
             />
             <KpiCard
               title="Páginas distintas"
               value={realtimeLatest.pagesCount}
               icon={FileText}
+              tooltip="Número de URLs o páginas en las que han entrado los usuarios."
             />
           </div>
         ) : (

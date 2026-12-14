@@ -70,7 +70,7 @@ export function Ga4TimeSeriesChart({ data }: Ga4TimeSeriesChartProps) {
           <Line
             type="monotone"
             dataKey="custom_metric"
-            name="Métrica personalizada"
+            name="Usuarios que hacen click en «Pedir Cita»"
             stroke="#9333ea"
             strokeWidth={2}
             dot={false}

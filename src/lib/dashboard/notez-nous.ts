@@ -19,6 +19,24 @@ export type NotezFieldKey =
   | (typeof NOTEZ_INFORME_SEMANAL_KEYS)[number]
   | (typeof NOTEZ_SOLICITUDES_KEYS)[number];
 
+/** Textos de ayuda por métrica (optional). */
+export const NOTEZ_FIELD_TOOLTIPS: Partial<Record<NotezFieldKey, string>> = {
+  nota_de_google: "Nota en Google Maps.",
+  resenas_en_google_total:
+    "Número de personas que han dejado reseña en Google.",
+  resenias_recibidas_periodo:
+    "Número de reseñas en el último periodo según informe.",
+  resenias_con_respuesta: "Número de reseñas a las que se les respondió.",
+  total_solicitudes_enviadas:
+    "Reseñas enviadas desde Notez-Nous. Verde si ha cambiado el número con respecto al último día; rojo si no se han enviado.",
+  solicitudes_abiertas:
+    "De las solicitudes enviadas, es el número que fueron abiertas.",
+  solicitudes_valoradas:
+    "De las solicitudes enviadas y abiertas, es el número de usuarios que calificaron.",
+  resenas_en_google:
+    "De las solicitudes enviadas, abiertas y valoradas, es el número que luego fueron a Google y dejaron una reseña.",
+};
+
 function recordTimestamp(record: WeeklyRecord): number {
   const raw = safeString(record.fecha_registro);
   const parsed = Date.parse(raw);
