@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Ga4TimeSeriesChart } from "@/components/charts/Ga4TimeSeriesChart";
 import type { Ga4RealtimeRow, HistoricoGa4Row } from "@/lib/sheets/types";
+import { DASHBOARD_SECTION_IDS } from "@/lib/dashboard/section-ids";
 import { EmptyState } from "./EmptyState";
 import { HelpTooltip } from "./HelpTooltip";
 import { KpiCard } from "./KpiCard";
@@ -51,7 +52,10 @@ export function Ga4Section({ historico, realtimeLatest }: Ga4SectionProps) {
   const hasHistorico = historico.length > 0;
 
   return (
-    <section className="space-y-4">
+    <section
+      id={DASHBOARD_SECTION_IDS.ortopalmaGa4}
+      className="scroll-mt-4 space-y-4"
+    >
       <div>
         <Ga4SectionHeading />
         <p className="mt-1 text-sm text-neutral-500">

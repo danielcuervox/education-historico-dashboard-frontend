@@ -7,6 +7,7 @@ import type {
   LeadsKpiTotals,
   PestanaBreakdownRow,
 } from "@/lib/sheets/types";
+import { DASHBOARD_SECTION_IDS } from "@/lib/dashboard/section-ids";
 import { EmptyState } from "./EmptyState";
 import { HelpTooltip } from "./HelpTooltip";
 import { KpiMetricCard } from "./KpiMetricCard";
@@ -56,7 +57,10 @@ export function LeadsSection({
 }: LeadsSectionProps) {
   if (!hasAnyLeads) {
     return (
-      <section className="space-y-4">
+      <section
+        id={DASHBOARD_SECTION_IDS.educationMilan}
+        className="scroll-mt-4 space-y-4"
+      >
         <LeadsSectionHeading />
         <EmptyState
           title="Sin registros de leads"
@@ -67,7 +71,10 @@ export function LeadsSection({
   }
 
   return (
-    <section className="space-y-4">
+    <section
+      id={DASHBOARD_SECTION_IDS.educationMilan}
+      className="scroll-mt-4 space-y-4"
+    >
       <LeadsSectionHeading />
 
       <div className="grid gap-3 md:grid-cols-2">

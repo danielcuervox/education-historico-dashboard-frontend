@@ -35,7 +35,7 @@ export function KpiCard({
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-neutral-500">
+          <div className="text-sm font-medium text-neutral-500">
             <span className="inline-flex max-w-full items-center gap-1">
               <span>{title}</span>
               {tooltip ? (
@@ -47,7 +47,7 @@ export function KpiCard({
                 />
               ) : null}
             </span>
-          </p>
+          </div>
           <p className="mt-1 text-2xl font-semibold tracking-tight text-black">
             {formatInteger(value)}
           </p>

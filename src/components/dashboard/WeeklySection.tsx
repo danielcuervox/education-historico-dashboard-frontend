@@ -10,6 +10,7 @@ import {
 } from "@/lib/dashboard/notez-nous";
 import { formatIsoTimestamp } from "@/lib/format";
 import type { WeeklyRecord } from "@/lib/sheets/types";
+import { DASHBOARD_SECTION_IDS } from "@/lib/dashboard/section-ids";
 import { EmptyState } from "./EmptyState";
 import { NotezNousMetricGroup } from "./NotezNousMetricGroup";
 
@@ -66,7 +67,10 @@ export function WeeklySection({
   );
 
   return (
-    <section className="space-y-4">
+    <section
+      id={DASHBOARD_SECTION_IDS.ortopalmaNotez}
+      className="scroll-mt-4 space-y-4"
+    >
       <div>
         <NotezNousSectionHeading />
         {hasData && latest?.fecha_registro ? (
