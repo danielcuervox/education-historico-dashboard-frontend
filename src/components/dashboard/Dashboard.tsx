@@ -25,6 +25,7 @@ import {
 import { FilterBar } from "./FilterBar";
 import { Ga4Section } from "./Ga4Section";
 import { LeadsSection } from "./LeadsSection";
+import { SeguimientosSection } from "./SeguimientosSection";
 import { DashboardFloatingNav } from "./DashboardFloatingNav";
 import { WeeklySection } from "./WeeklySection";
 
@@ -129,6 +130,8 @@ export function Dashboard() {
                 pestanaBreakdown={pestanaBreakdown}
                 hasAnyLeads={(data?.historico_leads.length ?? 0) > 0}
               />
+
+              <SeguimientosSection rows={data?.seguimientos_leads ?? []} />
             </div>
           </div>
         </div>

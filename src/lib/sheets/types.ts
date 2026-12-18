@@ -1,6 +1,7 @@
 /** Respuesta cruda del Web App de Google Apps Script (sin normalizar). */
 export interface SheetsApiResponse {
   historico_leads?: unknown;
+  seguimientos_leads?: unknown;
   historico_ga4?: unknown;
   ga4_tiempo_real_30m?: unknown;
   historico_semanal?: unknown;
@@ -45,6 +46,7 @@ export type WeeklyRecord = Record<string, string | number | null>;
 
 export interface NormalizedDashboardData {
   historico_leads: HistoricoLeadRow[];
+  seguimientos_leads: HistoricoLeadRow[];
   historico_ga4: HistoricoGa4Row[];
   ga4_tiempo_real_30m: Ga4RealtimeRow[];
   historico_semanal: WeeklyRecord[];

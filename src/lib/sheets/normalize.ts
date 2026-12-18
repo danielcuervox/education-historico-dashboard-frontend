@@ -118,6 +118,10 @@ export function normalizeSheetsResponse(
     .map(normalizeLeadRow)
     .filter((row): row is HistoricoLeadRow => row !== null);
 
+  const seguimientos_leads = asArray(raw.seguimientos_leads)
+    .map(normalizeLeadRow)
+    .filter((row): row is HistoricoLeadRow => row !== null);
+
   const historico_ga4 = asArray(raw.historico_ga4)
     .map(normalizeGa4Row)
     .filter((row): row is HistoricoGa4Row => row !== null)
@@ -138,6 +142,7 @@ export function normalizeSheetsResponse(
 
   return {
     historico_leads,
+    seguimientos_leads,
     historico_ga4,
     ga4_tiempo_real_30m,
     historico_semanal,
